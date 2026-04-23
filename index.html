@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masato Murai | Portfolio LP</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #121721;
+      --panel-2: #0f141d;
+      --text: #e9edf5;
+      --muted: #9ea8bb;
+      --line: #263142;
+      --accent: #72a8ff;
+      --accent-soft: rgba(114, 168, 255, 0.2);
+      --ok: #91d5a3;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 10% 10%, #131a26, var(--bg) 42%) fixed;
+      color: var(--text);
+      font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      box-shadow: 0 0 20px rgba(114, 168, 255, 0.9);
+      transition: width 0.1s linear;
+    }
+
+    .spotlight {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(114, 168, 255, 0.16) 0%, rgba(114, 168, 255, 0.08) 30%, rgba(114, 168, 255, 0) 70%);
+      filter: blur(2px);
+    }
+
+    .container {
+      width: min(980px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      padding: 84px 0 72px;
+    }
+
+    .hero {
+      padding: 42px 36px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01) 35%), var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(4px);
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      letter-spacing: 0.02em;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      color: #f5f8ff;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 72ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      background: linear-gradient(150deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), var(--panel-2);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 35%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: -1;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      letter-spacing: 0.01em;
+      font-weight: 650;
+      color: #f4f7ff;
+    }
+
+    .label {
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .value {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .name-card { grid-column: span 6; }
+    .affiliation-card { grid-column: span 6; }
+    .achievements-card { grid-column: span 12; }
+    .vision-card { grid-column: span 12; }
+    .future-card { grid-column: span 12; }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    a {
+      color: #b6d1ff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(182, 209, 255, 0.45);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    a:hover {
+      color: #d8e8ff;
+      border-color: rgba(216, 232, 255, 0.9);
+    }
+
+    .achievement-badge {
+      margin-top: 14px;
+      display: inline-block;
+      border: 1px solid rgba(145, 213, 163, 0.45);
+      color: #c9efd4;
+      background: rgba(145, 213, 163, 0.1);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 18px 4px 4px;
+      color: #7f8aa0;
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding-top: 64px;
+      }
+      .hero {
+        padding: 30px 22px;
+      }
+      .name-card,
+      .affiliation-card,
+      .achievements-card,
+      .vision-card,
+      .future-card {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="spotlight" id="spotlight"></div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="tag">WEB3AI概論 Portfolio Landing Page</div>
+      <h1>村井雅斗 / Masato Murai</h1>
+      <p>千葉工業大学での学びと実践を軸に、AIと人間の価値を重ね合わせるプロダクト設計に挑戦しています。</p>
+    </section>
+
+    <section class="grid">
+      <article class="card name-card">
+        <h2>1. 名前</h2>
+        <span class="label">Name</span>
+        <p class="value">村井雅斗 (Masato Murai)</p>
+      </article>
+
+      <article class="card affiliation-card">
+        <h2>2. 所属</h2>
+        <span class="label">Affiliation</span>
+        <p class="value">千葉工業大学 社会システム科学部 経営情報科学科 四年</p>
+      </article>
+
+      <article class="card achievements-card">
+        <h2>3. 実績</h2>
+        <ul>
+          <li><a href="https://cit-app.com/" target="_blank" rel="noopener noreferrer">CIT App</a></li>
+          <li><a href="https://text-match.jp/" target="_blank" rel="noopener noreferrer">TextMatch</a></li>
+          <li>Sui x ONE ブロックチェーンハッカソン 最優秀デモ・ピッチ賞獲得</li>
+          <li>Lsports in Salesforce 優勝</li>
+        </ul>
+        <span class="achievement-badge">Build × Pitch × Execution</span>
+      </article>
+
+      <article class="card vision-card">
+        <h2>4. WEB3AI概論を通じて実現したいこと</h2>
+        <p class="value">
+          卒業研究に活用できるプロダクトの開発を進めたいです。具体的には、AI Agentを用いた人とAIの
+          インタラクションを検討する研究として、AI Agentに3Dアバターという「肉体」を持たせることの
+          実現性を追求し、対話体験の質を高める可能性を検証したいと考えています。
+        </p>
+      </article>
+
+      <article class="card future-card">
+        <h2>5. 今後のAIとの向き合い方</h2>
+        <p class="value">
+          AIの高速性と自分の属人性を掛け合わせ、再現性だけでは届かない価値を持つ理想のプロダクトを
+          追求していきます。
+        </p>
+      </article>
+    </section>
+
+    <footer>© 2026 Masato Murai Portfolio</footer>
+  </main>
+
+  <script>
+    const progressBar = document.getElementById("progressBar");
+    const spotlight = document.getElementById("spotlight");
+    const cards = document.querySelectorAll(".card");
+
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      progressBar.style.width = ratio + "%";
+    };
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("load", updateProgress);
+
+    window.addEventListener("pointermove", (e) => {
+      spotlight.style.left = e.clientX + "px";
+      spotlight.style.top = e.clientY + "px";
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", x + "%");
+        card.style.setProperty("--my", y + "%");
+      });
+    });
+  </script>
+</body>
+</html>
